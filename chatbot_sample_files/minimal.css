@@ -1,0 +1,415 @@
+@charset "UTF-8";
+
+/* Reset Styles
+--------------------------------*/
+*,
+*:before,
+*:after {
+  box-sizing: inherit;
+}
+
+html,
+body,
+div,
+header,
+footer,
+main,
+article,
+section,
+aside,
+nav,
+figure,
+figcaption {
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  line-height: 1.75;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  font-size: 1em;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  line-break: strict;
+}
+
+body {
+  overflow-x: hidden;
+  background: #fff;
+  color: #333;
+}
+
+a {
+  color: inherit;
+  transition: .3s;
+}
+
+a:before,
+a:after {
+  text-align: inherit;
+  text-decoration: inherit;
+}
+
+img,
+iframe {
+  max-width: 100%;
+  vertical-align: middle;
+  border: 0;
+}
+
+img {
+  height: auto;
+}
+
+p {
+  margin: 1em 0;
+}
+
+header p,
+footer p {
+  margin: 0;
+}
+
+ul {
+  margin: 1em 0;
+  padding-left: 1.5em;
+}
+
+nav ul,
+nav ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+section {
+  margin: 60px 0;
+}
+
+main > section {
+  margin: 0;
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+/* Remove Margin
+--------------------------------*/
+*:first-child {
+  margin-top: 0;
+}
+
+*:last-child {
+  margin-bottom: 0;
+}
+
+/* Heading
+--------------------------------*/
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  line-height: 1.25;
+  font-weight: 400;
+}
+
+h2 {
+  padding-bottom: 4px;
+  border-bottom: 1px solid #ACACAC;
+  font-size: 18px;
+}
+
+/* Site Width
+--------------------------------*/
+.site {
+  margin: auto;
+}
+
+.site-footer-content,
+.site-content {
+  max-width: 960px;
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: 3.125vw;
+  padding-left: 3.125vw;
+}
+
+/* Common
+--------------------------------*/
+.btn {
+  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  line-height: 1.25;
+  box-shadow: none;
+  padding: 3px 10px 3px 6px;
+  border: 1px solid;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font-family: "Roboto Condensed", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  font-style: italic;
+  font-size: 16px;
+  text-align: center;
+  text-decoration: none;
+  text-shadow: none;
+  text-transform: uppercase;
+}
+
+.btn:before {
+  vertical-align: middle;
+  margin-right: .3em;
+  font-size: .625em;
+  content: "→";
+}
+
+.btn:not([href]) {
+  opacity: .5;
+  pointer-events: none;
+}
+
+.link {
+  margin-top: 20px;
+  text-align: center;
+}
+
+:lang(en) {
+  font-family: "Roboto Condensed", sans-serif;
+  font-style: italic;
+}
+
+/* Footer
+--------------------------------*/
+.site-footer {
+  position: relative;
+  z-index: 10000;
+  padding-bottom: 20px;
+  background: #4D4D4D;
+  color: #fff;
+}
+
+.site-footer-content {
+  padding-top: 20px;
+}
+
+.foot-site-maps {
+  flex: 1 0 auto;
+  overflow: hidden;
+}
+
+.foot-site-maps a {
+  text-decoration: none;
+}
+
+.foot-site-maps a:not([href]) {
+  opacity: .5;
+  pointer-events: none;
+}
+
+.foot-site-maps__block {
+  margin-top: 12px;
+}
+
+.foot-site-maps__caption {
+  color: #FF6B00;
+  font-size: 17px;
+  text-transform: uppercase;
+}
+
+.foot-site-map {
+  display: flex;
+  list-style: none;
+  flex-wrap: wrap;
+  margin: 0 -1em 0 0;
+  padding: 0;
+  color: #C4C4C4;
+  font-size: 13px;
+}
+
+.foot-site-map:nth-of-type(n+2) {
+  margin-top: 10px;
+}
+
+.foot-site-map__item {
+  margin-right: 1em;
+}
+
+/* Site Content
+--------------------------------*/
+.site-content {
+  margin-top: 40px;
+  margin-bottom: 40px;
+  font-size: .875em;
+}
+
+.home .site-content {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* News Area
+--------------------------------*/
+.news-area {
+  margin-right: calc(50% - 50vw);
+  margin-left: calc(50% - 50vw);
+  padding-right: calc(50vw - 50%);
+  padding-left: calc(50vw - 50%);
+  background: #ECECEC;
+}
+
+.news-area__heading {
+  padding: 0;
+  border: 0;
+  color: #FF6B00;
+  font-size: 20px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.post-list {
+  list-style: none;
+  line-height: 1.4;
+  max-width: 700px;
+  margin: 40px auto;
+  padding: 0;
+}
+
+.post-list__item {
+  margin-top: 12px;
+}
+
+.post-list__meta {
+  display: flex;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.post-list__date {
+  margin-right: 4px;
+  font-family: "Roboto Condensed", sans-serif;
+}
+
+.post-list__type {
+  display: inline-block;
+  min-width: calc(4em + 10px);
+  vertical-align: text-bottom;
+  padding: 3px 5px;
+  background: #FF6B00;
+  color: #fff;
+  font: 12px/1 "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  text-align: center;
+}
+
+/* Media Queries
+--------------------------------*/
+@media print, screen and (min-width: 768px) {
+  .btn {
+    font-size: 2.5vw;
+  }
+
+  .foot-site-maps {
+    display: flex;
+  }
+
+  .foot-site-maps__block {
+    flex: 0 0 20%;
+  }
+
+  .foot-site-map {
+    display: block;
+    margin: 0;
+  }
+
+  .foot-site-map:nth-of-type(n+2) {
+    margin-top: 20px;
+  }
+
+  .foot-site-map__item {
+    margin: 5px 0 0;
+  }
+
+  .site-content {
+    margin-top: 60px;
+    margin-bottom: 60px;
+  }
+
+  .home .site-content {
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .news-area__heading {
+    font-size: 30px;
+  }
+
+  .post-list__item {
+    display: flex;
+    align-items: baseline;
+  }
+
+  .post-list__meta {
+    margin-right: .5em;
+    margin-bottom: 0;
+  }
+
+  .post-list__date {
+    width: 5em;
+    margin: 0;
+  }
+}
+
+@media print, screen and (min-width: 960px) {
+  .site-footer-content,
+  .site-content {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .btn {
+    padding: 5px 16px 5px 12px;
+    font-size: 24px;
+  }
+
+  .btn:hover,
+  .btn:focus {
+    background: rgba(0, 0, 0, 0.1);
+  }
+
+  .site-footer-content {
+    display: flex;
+  }
+
+  .foot-site-maps a:hover,
+  .foot-site-maps a:focus {
+    text-decoration: underline;
+  }
+
+  .site-content {
+    margin-bottom: 100px;
+  }
+
+  .home .site-content {
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .post-list {
+    font-size: 18px;
+  }
+}
+
+/* Chatbot compatibility
+--------------------------------*/
+.site-footer {
+  padding-bottom: 180px !important;
+}
+
+@media (max-width: 768px) {
+  .site-footer {
+    padding-bottom: 180px !important;
+  }
+}

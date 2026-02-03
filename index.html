@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="ja" class="js"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="format-detection" content="telephone=no">
+<title>AIチャットボットサンプル</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" id="minimal-css" href="./chatbot_sample_files/minimal.css" media="all">
+<meta name="description" content="">
+</head>
+<body class="home">
+<div class="site">
+
+<div class="site-content">
+<main>
+  <section class="news-area">
+    <h2 lang="en" class="news-area__heading">News &amp; Information</h2>
+    <ul class="post-list">
+            <li class="post-list__item">
+        <div class="post-list__meta">
+          <time datetime="2026-02-03" class="post-list__date">2026</time>          <span class="post-list__type">お知らせ</span>
+        </div>
+        <div class="post-list__content">
+          <a href="#" class="post-list__link"></a>
+        </div>
+      </li>
+          </ul>
+    <div class="link">
+      <a href="#" class="btn">More</a>
+    </div>
+  </section>
+</main>
+</div>
+<footer class="site-footer">
+  <div class="site-footer-content">
+    <div class="foot-site-maps">
+      <div class="foot-site-maps__block">
+        <div class="foot-site-maps__caption" lang="en"><a href="#">About us</a></div>
+        <ul class="foot-site-map">
+          <li class="foot-site-map__item"><a href="#">代表挨拶</a></li>
+          <li class="foot-site-map__item"><a href="#">会社概要</a></li>
+          <li class="foot-site-map__item"><a href="#">会社沿革</a></li>
+        </ul>
+      </div>
+      <div class="foot-site-maps__block">
+        <div class="foot-site-maps__caption" lang="en"><a href="#">Our business</a></div>
+        <ul class="foot-site-map">
+          <li class="foot-site-map__item"><a href="#">製品紹介</a></li>
+        </ul>
+      </div>
+      <div class="foot-site-maps__block">
+        <div class="foot-site-maps__caption" lang="en"><a href="#">Recruit</a></div>
+        <ul class="foot-site-map">
+          <li class="foot-site-map__item"><a href="#">募集要項</a></li>
+          <li class="foot-site-map__item"><a href="#">福利厚生</a></li>
+        </ul>
+      </div>
+      <div class="foot-site-maps__block">
+        <div class="foot-site-maps__caption" lang="en"><a href="#">Information</a></div>
+        <ul class="foot-site-map">
+          <li class="foot-site-map__item"><a href="#">新着情報</a></li>
+          <li class="foot-site-map__item"><a>ブログ</a></li>
+        </ul>
+      </div>
+      <div class="foot-site-maps__block">
+        <div class="foot-site-maps__caption" lang="en"><a href="#">Contact us</a></div>
+        <ul class="foot-site-map">
+          <li class="foot-site-map__item"><a href="#">お問い合わせ</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+</div>
+
+<!-- チャットボット -->
+<div id="chatbot-container">
+  <!-- チャットボタン -->
+  <button id="chatbot-button" aria-label="チャットボットを開く">
+    <img src="./chatbot_sample_files/kumamon.png" alt="くまモン" class="chatbot-button-icon">
+  </button>
+
+  <!-- チャットウィンドウ -->
+  <div id="chatbot-window" style="display: none;">
+    <div class="chatbot-header">
+      <img src="./chatbot_sample_files/kumamon.png" alt="くまモン" class="chatbot-header-logo">
+      <span class="chatbot-header-title">AI</span>
+      <button id="chatbot-close" aria-label="閉じる">×</button>
+    </div>
+    <div class="chatbot-quick-buttons">
+      <button class="quick-button" data-query="会社概要について教えてください">会社概要について</button>
+      <button class="quick-button" data-query="製品について教えてください">製品について</button>
+      <button class="quick-button" data-query="採用情報について教えてください">採用情報</button>
+      <button class="quick-button" data-query="お問い合わせ方法を教えてください">お問い合わせ</button>
+    </div>
+    <div class="chatbot-messages" id="chatbot-messages">
+      <div class="message bot-message">
+        <div class="message-content">
+          こんにちは！何かお手伝いできることはありますか？
+        </div>
+      </div>
+    </div>
+    <div class="chatbot-input-area">
+      <input type="text" id="chatbot-input" placeholder="メッセージを入力..." />
+      <button id="chatbot-send">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" fill="currentColor"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<style>
+#chatbot-container {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 999999;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+#chatbot-button {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FB923C 0%, #EA580C 100%);
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(249, 115, 22, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+  position: relative;
+  z-index: 1000000;
+  animation: float 3s ease-in-out infinite;
+}
+
+#chatbot-button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 24px rgba(249, 115, 22, 0.5);
+}
+
+.chatbot-button-icon {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+#chatbot-window {
+  position: fixed;
+  bottom: 115px;
+  right: 30px;
+  width: 380px;
+  height: 550px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 1000000;
+}
+
+.chatbot-header {
+  background: linear-gradient(135deg, #FB923C 0%, #EA580C 100%);
+  color: white;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chatbot-header-logo {
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+}
+
+.chatbot-header-title {
+  color: white;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+#chatbot-close {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+#chatbot-close:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.chatbot-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  background: #f5f5f5;
+}
+
+.message {
+  margin-bottom: 16px;
+  display: flex;
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.message-content {
+  max-width: 75%;
+  padding: 12px 16px;
+  border-radius: 12px;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.bot-message .message-content {
+  background: white;
+  color: #333;
+  border-bottom-left-radius: 4px;
+}
+
+.user-message {
+  justify-content: flex-end;
+}
+
+.user-message .message-content {
+  background: linear-gradient(135deg, #FB923C 0%, #EA580C 100%);
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+
+.chatbot-quick-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 16px;
+  background: white;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.quick-button {
+  flex: 1;
+  min-width: calc(50% - 4px);
+  padding: 10px 12px;
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #F97316;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.quick-button:hover {
+  background: #FFF7ED;
+  border-color: #F97316;
+  transform: translateY(-1px);
+}
+
+.quick-button:active {
+  transform: translateY(0);
+}
+
+.chatbot-input-area {
+  display: flex;
+  padding: 16px;
+  background: white;
+  border-top: 1px solid #e0e0e0;
+  gap: 8px;
+}
+
+#chatbot-input {
+  flex: 1;
+  padding: 12px 16px;
+  border: 1px solid #e0e0e0;
+  border-radius: 24px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+#chatbot-input:focus {
+  border-color: #F97316;
+}
+
+#chatbot-send {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FB923C 0%, #EA580C 100%);
+  border: none;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s;
+}
+
+#chatbot-send:hover {
+  transform: scale(1.05);
+}
+
+#chatbot-send:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.typing-indicator {
+  display: flex;
+  gap: 4px;
+  padding: 12px 16px;
+}
+
+.typing-indicator span {
+  width: 8px;
+  height: 8px;
+  background: #999;
+  border-radius: 50%;
+  animation: typing 1.4s infinite;
+}
+
+.typing-indicator span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-indicator span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes typing {
+  0%, 60%, 100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@media (max-width: 480px) {
+  #chatbot-window {
+    width: calc(100vw - 40px);
+    height: calc(100vh - 100px);
+    bottom: 115px;
+    right: 20px;
+  }
+
+  .quick-button {
+    font-size: 12px;
+    padding: 8px 10px;
+  }
+}
+</style>
+
+<script>
+// チャットボットの動作
+(function() {
+  const chatbotButton = document.getElementById('chatbot-button');
+  const chatbotWindow = document.getElementById('chatbot-window');
+  const chatbotClose = document.getElementById('chatbot-close');
+  const chatbotInput = document.getElementById('chatbot-input');
+  const chatbotSend = document.getElementById('chatbot-send');
+  const chatbotMessages = document.getElementById('chatbot-messages');
+  const quickButtons = document.querySelectorAll('.quick-button');
+
+  // クイックボタンのイベントリスナー
+  quickButtons.forEach(function(button) {
+    button.addEventListener('click', function() {
+      const query = button.getAttribute('data-query');
+      chatbotInput.value = query;
+      sendMessage();
+    });
+  });
+
+  // ウィンドウの開閉
+  chatbotButton.addEventListener('click', function() {
+    chatbotWindow.style.display = 'flex';
+    chatbotButton.style.display = 'none';
+    chatbotInput.focus();
+  });
+
+  chatbotClose.addEventListener('click', function() {
+    chatbotWindow.style.display = 'none';
+    chatbotButton.style.display = 'flex';
+  });
+
+  // メッセージ送信
+  function sendMessage() {
+    const message = chatbotInput.value.trim();
+    if (!message) return;
+
+    // ユーザーメッセージを追加
+    const userMessageDiv = document.createElement('div');
+    userMessageDiv.className = 'message user-message';
+    userMessageDiv.innerHTML = `<div class="message-content">${escapeHtml(message)}</div>`;
+    chatbotMessages.appendChild(userMessageDiv);
+    chatbotInput.value = '';
+
+    // スクロール
+    chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+
+    // タイピングインジケーター表示
+    const typingDiv = document.createElement('div');
+    typingDiv.className = 'message bot-message';
+    typingDiv.innerHTML = `
+      <div class="message-content">
+        <div class="typing-indicator">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    `;
+    chatbotMessages.appendChild(typingDiv);
+    chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+
+    // ボットの返信をシミュレート（1-2秒後）
+    setTimeout(function() {
+      typingDiv.remove();
+
+      const botMessageDiv = document.createElement('div');
+      botMessageDiv.className = 'message bot-message';
+      const response = getBotResponse(message);
+      const contentDiv = document.createElement('div');
+      contentDiv.className = 'message-content';
+      contentDiv.innerHTML = response; // HTMLを許可（ボットの応答のみ）
+      botMessageDiv.appendChild(contentDiv);
+      chatbotMessages.appendChild(botMessageDiv);
+      chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+    }, 1000 + Math.random() * 1000);
+  }
+
+  chatbotSend.addEventListener('click', sendMessage);
+  chatbotInput.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+      sendMessage();
+    }
+  });
+
+  // シンプルなボット応答（RAGのモック）
+  function getBotResponse(message) {
+    const lowerMessage = message.toLowerCase();
+
+    if (lowerMessage.includes('こんにち') || lowerMessage.includes('hello') || lowerMessage.includes('hi')) {
+      return 'こんにちは！ご質問をどうぞ。';
+    } else if (lowerMessage.includes('会社概要')) {
+      return '【会社概要】<br><br>株式会社◯◯は、「オドロキを、熊本から。」をスローガンに、プラスチック製品の製造・開発を行っている企業です。<br><br>独創的な開発力と設計力、そして最新の加工技術力を持ち、一貫生産ラインを保有しています。サビに強く、軽量で高強度なプラスチック製品を、様々な形状に加工することが可能です。<br><br>熊本県に本社を構え、お客様の多様なニーズにお応えしています。';
+    } else if (lowerMessage.includes('製品')) {
+      return '【製品について】<br><br>◯◯では、以下のような幅広い分野のプラスチック製品を製造しています：<br><br>• 自動車部品<br>• 家電部品<br>• 事務用品<br>• スポーツ用品<br><br>プラスチックの特性（サビに強い、軽量、高強度）を活かし、様々な形状への加工を可能にする技術力で、人々の暮らしに役立つ製品を提供しています。<br><br>「どんなカタチにもなるプラスチックの可能性は無限大」という考えのもと、世の中を「あっ！」と言わせる製品づくりに取り組んでいます。';
+    } else if (lowerMessage.includes('採用') || lowerMessage.includes('求人') || lowerMessage.includes('recruit')) {
+      return '【採用情報】<br><br>◯◯では、新卒・中途採用を随時行っております。<br><br>プラスチックの可能性は無限大。だから、楽しい。やりがいがある。夢がある。<br><br>世の中を「あっ！」と言わせる製品づくりに、あなたも参加してみませんか？<br><br>詳しい募集要項、福利厚生、キャリアアップについては、採用ページをご確認ください。';
+    } else if (lowerMessage.includes('残業')) {
+      return 'ノー残業デーを水・金曜の毎週2回設け、昼と夕方に放送で定時退社を促すなど、全社で残業時間の削減に取り組んでいます。';
+    } else if (lowerMessage.includes('お問い合わせ') || lowerMessage.includes('問合せ') || lowerMessage.includes('contact')) {
+      return '【お問い合わせ】<br><br>◯◯へのお問い合わせは、以下の方法で承っております：<br><br>• お問い合わせフォーム<br>• 資料請求<br><br>製品に関するご質問、お取引のご相談など、お気軽にお問い合わせください。担当者より折り返しご連絡させていただきます。';
+    } else if (lowerMessage.includes('会社')) {
+      return '◯◯は、プラスチック製品の製造を行っている会社です。独創的な開発力と設計力、そして最新の加工技術力でお客様のニーズにお応えしています。詳しくは「会社概要について」ボタンをクリックしてください。';
+    } else if (lowerMessage.includes('場所') || lowerMessage.includes('住所') || lowerMessage.includes('アクセス')) {
+      return '熊本県に本社を構えております。詳しいアクセス情報は会社概要ページをご覧ください。';
+    } else if (lowerMessage.includes('ありがとう') || lowerMessage.includes('thank')) {
+      return 'どういたしまして！他にご質問があればお気軽にどうぞ。';
+    }
+
+    // 熊本弁・地域対応
+
+    // 挨拶（時間帯別・状況別）
+    else if (lowerMessage.includes('おはよう')) {
+      return 'おはようございます！今日も一日よろしくお願いします。何かお手伝いできることはありますか？';
+    } else if (lowerMessage.includes('こんばんは')) {
+      return 'こんばんは！夜分にありがとうございます。何かお手伝いできることはありますか？';
+    } else if (lowerMessage.includes('お疲れ') || lowerMessage.includes('おつかれ')) {
+      return 'お疲れ様です！何かお困りのことがあればお聞きください。';
+    } else if (lowerMessage.includes('ただいま')) {
+      return 'おかえりなさい！ご質問があればお気軽にどうぞ。';
+    } else if (lowerMessage.includes('よろしく')) {
+      return 'こちらこそよろしくお願いします！何でもお気軽にお聞きください。';
+    }
+
+    // 熊本弁の語尾・助詞（基本）
+    else if (lowerMessage.includes('ばい') || lowerMessage.includes('ばいね')) {
+      return 'お問い合わせありがとうございます！熊本の方ですね。何かお手伝いできることがあればお気軽にお聞きください。';
+    } else if (lowerMessage.includes('たいね') || lowerMessage.includes('そうたい')) {
+      return 'ご質問ありがとうございます！どのような情報をお探しでしょうか？';
+    } else if (lowerMessage.includes('ばってん') || lowerMessage.includes('ばっちゃん')) {
+      return 'お問い合わせありがとうございます！熊本の方ですね。何かお手伝いできることがあればお気軽にお聞きください。';
+    } else if (message.includes('けん') && (lowerMessage.includes('教えて') || lowerMessage.includes('知りたい') || lowerMessage.includes('わからん'))) {
+      return 'かしこまりました！どのような情報をお探しでしょうか？会社概要、製品、採用情報など、お気軽にお聞きください。';
+    } else if (lowerMessage.includes('けんね') || lowerMessage.includes('もんね')) {
+      return 'そうですね！何かお探しの情報がございましたらお気軽にお聞きください。';
+    }
+
+    // 熊本弁の疑問形
+    else if (lowerMessage.includes('あると？') || lowerMessage.includes('おると？') || lowerMessage.includes('しよっと？')) {
+      return 'ご質問ありがとうございます！具体的にどのような情報をお探しでしょうか？';
+    } else if (lowerMessage.includes('どこね？') || lowerMessage.includes('どこと？') || lowerMessage.includes('どこばい？')) {
+      return '当社は熊本県に本社を構えております。詳しい情報は会社概要ページをご覧ください。';
+    } else if (lowerMessage.includes('なんね？') || lowerMessage.includes('なんと？') || lowerMessage.includes('なんばい？')) {
+      return '何かお探しの情報がございますか？会社概要、製品、採用情報など、お気軽にお聞きください。';
+    } else if (lowerMessage.includes('どがんね？') || lowerMessage.includes('どぎゃんね？')) {
+      return 'ご質問ありがとうございます！具体的な内容を教えていただければ、できる限りお答えします。';
+    }
+
+    // 熊本弁の日常表現
+    else if (lowerMessage.includes('どぎゃん') || lowerMessage.includes('どがん')) {
+      return '何かお困りですか？具体的な内容を教えていただければ、できる限りお答えします！';
+    } else if (lowerMessage.includes('なんば') || lowerMessage.includes('なんしよっと')) {
+      return 'ご質問やお困りのことがあればお聞きください。会社概要、製品、採用情報など、お気軽にどうぞ！';
+    } else if (lowerMessage.includes('よかよか') || lowerMessage.includes('よかばい') || lowerMessage.includes('よかね')) {
+      return 'ありがとうございます！他に何かお手伝いできることがあればお気軽にどうぞ。';
+    } else if (lowerMessage.includes('すんません') || lowerMessage.includes('すまん') || lowerMessage.includes('すみまっせん')) {
+      return 'いえいえ、大丈夫ですよ！何かお探しの情報はございますか？';
+    } else if (lowerMessage.includes('そうたいね') || lowerMessage.includes('そうばいね') || lowerMessage.includes('そうですたいね')) {
+      return 'はい、その通りです！他にご質問があればお気軽にお聞きください。';
+    } else if (lowerMessage.includes('わからん') || lowerMessage.includes('知らん') || lowerMessage.includes('わかりまっせん')) {
+      return 'どのような情報をお探しでしょうか？会社概要、製品情報、採用情報など、お気軽にお聞きください！';
+    } else if (lowerMessage.includes('好いとっと') || lowerMessage.includes('すいとっと') || lowerMessage.includes('すきばい')) {
+      return 'ありがとうございます！気に入っていただけて嬉しいです。他に何かご質問はありますか？';
+    } else if (lowerMessage.includes('おらん') || lowerMessage.includes('いらん') || lowerMessage.includes('なか')) {
+      return 'そうなんですね。他に何かお探しの情報はございますか？';
+    } else if (lowerMessage.includes('しよる') || lowerMessage.includes('しとる') || lowerMessage.includes('しよっと')) {
+      return 'ご質問ありがとうございます！何かお探しの情報がありましたらお気軽にどうぞ。';
+    } else if (lowerMessage.includes('なっせ') || lowerMessage.includes('しなっせ') || lowerMessage.includes('きなっせ')) {
+      return 'ありがとうございます！何かお手伝いできることがあればお申し付けください。';
+    } else if (lowerMessage.includes('よかもん') || lowerMessage.includes('よかとこ')) {
+      return '熊本はよかとこですよね！当社も熊本県に本社を構えております。何かご質問があればどうぞ。';
+    }
+
+    // 熊本の観光名所・地域（主要）
+    else if (lowerMessage.includes('くまモン') || lowerMessage.includes('くまもん') || lowerMessage.includes('クマモン')) {
+      return 'くまモンは熊本の人気者ですよね！当社も熊本県に本社を構えております。会社や製品について、何かご質問がございますか？';
+    } else if (lowerMessage.includes('熊本城') || lowerMessage.includes('お城')) {
+      return '熊本城は立派ですよね！当社も熊本県に本社を構えております。会社や製品について、何かご質問がございますか？';
+    } else if (lowerMessage.includes('阿蘇') || lowerMessage.includes('あそ')) {
+      return '阿蘇は素晴らしい場所ですよね！当社も熊本県に本社を構えております。会社や製品について、何かご質問がございますか？';
+    }
+
+    // 熊本の地域・市町村
+    else if (lowerMessage.includes('水前寺') || lowerMessage.includes('天草') || lowerMessage.includes('菊池') || lowerMessage.includes('玉名') || lowerMessage.includes('人吉') || lowerMessage.includes('八代')) {
+      return '熊本の良いところですね！当社は熊本県内に本社がございます。会社や事業について、何かお聞きになりたいことはありますか？';
+    } else if (lowerMessage.includes('通潤橋') || lowerMessage.includes('菊池渓谷') || lowerMessage.includes('草千里') || lowerMessage.includes('大観峰')) {
+      return '熊本には素敵な場所がたくさんありますね！当社も熊本を拠点に事業を展開しております。ご質問があればお気軽にどうぞ。';
+    } else if (lowerMessage.includes('白川') || lowerMessage.includes('緑川') || lowerMessage.includes('球磨川')) {
+      return '熊本の自然は豊かですよね！当社も熊本県に本社を構えております。会社についてご質問があればどうぞ。';
+    }
+
+    // 熊本の名物料理（メイン）
+    else if (lowerMessage.includes('馬刺し') || lowerMessage.includes('ばさし')) {
+      return '馬刺しは熊本の名物ですね！美味しいですよね。当社は熊本県に本社がございます。会社や製品についてご質問があればお気軽にどうぞ。';
+    } else if (lowerMessage.includes('辛子蓮根') || lowerMessage.includes('からし蓮根') || lowerMessage.includes('からしれんこん')) {
+      return '辛子蓮根は熊本の伝統的な味ですね！当社は熊本県に本社がございます。会社や製品についてご質問があればお気軽にどうぞ。';
+    } else if (lowerMessage.includes('いきなり団子') || lowerMessage.includes('いきなりだんご')) {
+      return 'いきなり団子は素朴で美味しいですよね！当社は熊本県に本社がございます。会社や製品についてご質問があればお気軽にどうぞ。';
+    } else if (lowerMessage.includes('太平燕') || lowerMessage.includes('タイピーエン') || lowerMessage.includes('たいぴーえん')) {
+      return '太平燕は熊本のソウルフードですね！当社は熊本県に本社がございます。会社や製品についてご質問があればお気軽にどうぞ。';
+    }
+
+    // 熊本のラーメン・麺料理
+    else if (lowerMessage.includes('熊本ラーメン') || lowerMessage.includes('とんこつ') || lowerMessage.includes('豚骨')) {
+      return '熊本のラーメンは最高ですよね！当社も熊本に本社を構えています。会社や製品について何かご質問はありますか？';
+    } else if (lowerMessage.includes('玉名ラーメン') || lowerMessage.includes('黒マー油') || lowerMessage.includes('マー油')) {
+      return '玉名ラーメンも美味しいですよね！当社も熊本県に本社がございます。会社について何かご質問はありますか？';
+    } else if (lowerMessage.includes('一文字') || lowerMessage.includes('ぐるぐる') || lowerMessage.includes('餃子')) {
+      return '熊本グルメですね！当社も熊本県内に本社がございます。会社や製品について何かお聞きになりたいことはありますか？';
+    }
+
+    // 熊本の特産品・農産物
+    else if (lowerMessage.includes('デコポン') || lowerMessage.includes('でこぽん') || lowerMessage.includes('不知火')) {
+      return 'デコポンは熊本が誇る柑橘ですね！当社も熊本県に本社があり、地域に根ざした事業を行っております。何かご質問があればどうぞ。';
+    } else if (lowerMessage.includes('晩白柚') || lowerMessage.includes('ばんぺいゆ')) {
+      return '晩白柚は大きくて美味しいですよね！当社も熊本県に本社があり、地域に根ざした事業を行っております。何かご質問があればどうぞ。';
+    } else if (lowerMessage.includes('すいか') || lowerMessage.includes('スイカ') || lowerMessage.includes('西瓜')) {
+      return '熊本はスイカの産地としても有名ですね！当社も熊本県に本社があり、地域に根ざした事業を行っております。何かご質問があればどうぞ。';
+    } else if (lowerMessage.includes('トマト') || lowerMessage.includes('とまと')) {
+      return '熊本のトマトは美味しいですよね！当社も熊本県に本社があり、地域に根ざした事業を行っております。何かご質問があればどうぞ。';
+    } else if (lowerMessage.includes('なす') || lowerMessage.includes('ナス') || lowerMessage.includes('茄子')) {
+      return '熊本の農産物は豊富ですよね！当社も熊本県に本社があり、地域に根ざした事業を行っております。何かご質問があればどうぞ。';
+    }
+
+    // 熊本のお菓子・スイーツ
+    else if (lowerMessage.includes('黒糖ドーナツ') || lowerMessage.includes('黒糖ドーナツ棒')) {
+      return '黒糖ドーナツ棒は美味しいですよね！当社は熊本県に本社を構えております。会社についてご質問があればお気軽にどうぞ。';
+    } else if (lowerMessage.includes('陣太鼓') || lowerMessage.includes('誉の陣太鼓')) {
+      return '陣太鼓は熊本の銘菓ですね！当社は熊本県に本社を構えております。会社についてご質問があればお気軽にどうぞ。';
+    } else if (lowerMessage.includes('朝鮮飴') || lowerMessage.includes('ちょうせんあめ')) {
+      return '朝鮮飴は歴史ある熊本の名産品ですね！当社は熊本県に本社を構えております。会社についてご質問があればお気軽にどうぞ。';
+    } else if (lowerMessage.includes('武者がえし') || lowerMessage.includes('むしゃがえし')) {
+      return '武者がえしは美味しいお菓子ですね！当社は熊本県に本社を構えております。会社についてご質問があればお気軽にどうぞ。';
+    }
+
+    // 熊本の文化・イベント・歴史
+    else if (lowerMessage.includes('火の国') || lowerMessage.includes('ひのくに')) {
+      return '熊本は火の国とも呼ばれていますね！当社も熊本県に本社を構え、地域とともに発展してまいりました。ご質問があればお気軽にどうぞ。';
+    } else if (lowerMessage.includes('おてもやん')) {
+      return 'おてもやんは熊本を代表する民謡ですね！当社も熊本県を拠点としております。会社や事業についてご質問があればどうぞ。';
+    } else if (lowerMessage.includes('火の国祭り') || lowerMessage.includes('ひのくにまつり')) {
+      return '火の国祭りは熊本の夏の風物詩ですね！当社も熊本県を拠点としております。会社や事業についてご質問があればどうぞ。';
+    } else if (lowerMessage.includes('加藤清正') || lowerMessage.includes('清正公') || lowerMessage.includes('せいしょこさん')) {
+      return '加藤清正公は熊本の歴史に欠かせない人物ですね！当社も熊本県に本社を構えております。会社についてご質問があればどうぞ。';
+    } else if (lowerMessage.includes('細川') || lowerMessage.includes('細川家')) {
+      return '細川家は熊本の歴史に深く関わっていますね！当社も熊本県に本社を構えております。会社についてご質問があればどうぞ。';
+    }
+
+    // その他熊本関連
+    else if (lowerMessage.includes('熊本') || lowerMessage.includes('くまもと')) {
+      return '熊本についてのお話ですね！当社も熊本県に本社を構えております。会社や製品について、何かご質問がございますか？';
+    }
+
+    else {
+      return 'ご質問ありがとうございます。詳しい情報については、上部のボタンからお選びいただくか、お問い合わせフォームからご連絡いただけますでしょうか？';
+    }
+  }
+
+  function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+  }
+})();
+</script>
+</body></html>
